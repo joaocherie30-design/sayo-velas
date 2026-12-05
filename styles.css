@@ -248,24 +248,21 @@ h1, h2, h3, p { margin-top: 0; }
 .halloween-pumpkin-two { animation-delay: -1.5s; animation-duration: 3.8s; }
 .halloween-fog { animation: halloween-fog-drift 13s ease-in-out infinite alternate; }
 .halloween-moon { animation: halloween-moon-glow 5s ease-in-out infinite alternate; }
-#natal-react-viewer { display: none; }
-.seasonal-experience[data-season="natal"] #natal-react-viewer {
-  display: block;
-  position: absolute;
-  z-index: 5;
-  inset: 0;
-}
 .seasonal-experience[data-season="natal"] .season-candle,
 .seasonal-experience[data-season="natal"] .season-particles,
 .seasonal-experience[data-season="natal"] .season-orbit,
-.seasonal-experience[data-season="natal"] .season-glow,
-.seasonal-experience[data-season="natal"] .art-natal {
-  display: none !important;
-}
+.seasonal-experience[data-season="natal"] .season-glow { display: none !important; }
 .seasonal-experience[data-season="natal"] .season-scene {
-  background:
-    radial-gradient(circle at 50% 46%, rgba(247,239,218,.9) 0 15%, rgba(220,209,181,.82) 16% 38%, transparent 39%),
-    linear-gradient(145deg, #ded5c1 0%, #eee7d8 58%, #d6cab2 100%);
+  background: linear-gradient(145deg, #dfe7dc 0%, #eef0df 58%, #cad8c5 100%);
+}
+.seasonal-experience[data-season="natal"] .art-natal {
+  display: block !important;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1.01);
 }
 .natal-viewer {
   width: 100%;
@@ -987,18 +984,7 @@ h1, h2, h3, p { margin-top: 0; }
   .season-option { flex: 0 0 auto; min-height: 35px; }
   .seasonal-experience { grid-template-columns: 1fr; }
   .season-scene { min-height: 250px; }
-  .seasonal-experience[data-season="natal"] .season-scene { min-height: 410px; }
-  .natal-viewer { height: 410px; grid-template-columns: 1fr; grid-template-rows: 225px 185px; }
-  .natal-viewer-stage { border-right: 0; border-bottom: 1px solid rgba(78,74,55,.1); }
-  .natal-3d-world { transform-origin: 50% 58%; }
-  .natal-viewer-config { padding: 12px 16px 10px; }
-  .natal-viewer-config h4 { font-size: 15px; margin-bottom: 6px; }
-  .natal-picker { margin-top: 5px; }
-  .natal-picker-options { gap: 4px; }
-  .natal-model-option { height: 36px; }
-  .natal-model-thumb { width: 22px; height: 22px; flex-basis: 22px; }
-  .natal-detail-option { min-height: 25px; }
-  .natal-viewer-add { min-height: 34px; margin-top: 6px; }
+  .seasonal-experience[data-season="natal"] .season-scene { min-height: 250px; }
   .season-scene:before { width: 215px; height: 215px; }
   .season-scene:after { width: 264px; height: 264px; }
   .season-orbit { width: 174px; height: 174px; }
@@ -1459,6 +1445,14 @@ h1, h2, h3, p { margin-top: 0; }
 }
 @media (max-width: 700px) {
   .seasonal-experience[data-season="natal"] .season-scene { min-height: 690px; }
+  .seasonal-experience[data-season="natal"] .art-natal {
+    width: 100%;
+    height: 250px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    object-fit: contain;
+  }
   .natal-product-page {
     height: 690px;
     grid-template-columns: 1fr;
