@@ -40,7 +40,12 @@
         <a href="#feito-a-mao">Feito à mão</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
-      <a class="header-cta" href="#contato">Encontre sua vela <svg class="icon"><use href="#icon-arrow"/></svg></a>
+      <div class="header-actions">
+        <button class="account-button" type="button" data-account-open>Entrar</button>
+        <button class="cart-button" type="button" data-cart-open aria-label="Abrir carrinho">
+          Carrinho <span class="cart-count">0</span>
+        </button>
+      </div>
     </header>
 
     <main>
@@ -90,22 +95,21 @@
           <h2>Qual vai ser o clima <em>de hoje?</em></h2>
           <p>Escolha uma ocasião e descubra uma vela exclusiva de temporada.</p>
         </div>
-        <div class="season-selector" role="group" aria-label="Escolha uma coleção sazonal">
-          <button type="button" class="season-option" data-season-choice="namorados" aria-pressed="false">Dia dos Namorados</button>
-          <button type="button" class="season-option" data-season-choice="pascoa" aria-pressed="false">Páscoa</button>
-          <button type="button" class="season-option" data-season-choice="primavera" aria-pressed="false">Primavera</button>
-          <button type="button" class="season-option" data-season-choice="maes" aria-pressed="false">Dia das Mães</button>
-          <button type="button" class="season-option" data-season-choice="verao" aria-pressed="false">Verão</button>
-          <button type="button" class="season-option" data-season-choice="outono" aria-pressed="false">Outono</button>
-          <button type="button" class="season-option" data-season-choice="halloween" aria-pressed="false">Halloween</button>
-          <button type="button" class="season-option" data-season-choice="inverno" aria-pressed="false">Inverno</button>
-          <button type="button" class="season-option" data-season-choice="natal" aria-pressed="true">Natal</button>
+        <div class="season-selector" role="list" aria-label="Coleções sazonais">
+          <button type="button" class="season-card" role="listitem" data-season-choice="namorados" aria-pressed="false"><span>Dia dos Namorados</span><small>Rosas &amp; afetos</small><b>Venha conhecer</b></button>
+          <button type="button" class="season-card" role="listitem" data-season-choice="pascoa" aria-pressed="false"><span>Páscoa</span><small>Flores &amp; renascimentos</small><b>Venha conhecer</b></button>
+          <button type="button" class="season-card" role="listitem" data-season-choice="primavera" aria-pressed="false"><span>Primavera</span><small>Cores &amp; florescer</small><b>Venha conhecer</b></button>
+          <button type="button" class="season-card" role="listitem" data-season-choice="maes" aria-pressed="false"><span>Dia das Mães</span><small>Carinho em casa</small><b>Venha conhecer</b></button>
+          <button type="button" class="season-card" role="listitem" data-season-choice="verao" aria-pressed="false"><span>Verão</span><small>Luz &amp; frescor</small><b>Venha conhecer</b></button>
+          <button type="button" class="season-card" role="listitem" data-season-choice="outono" aria-pressed="false"><span>Outono</span><small>Folhas &amp; aconchego</small><b>Venha conhecer</b></button>
+          <button type="button" class="season-card" role="listitem" data-season-choice="halloween" aria-pressed="false"><span>Halloween</span><small>Noite &amp; encantos</small><b>Venha conhecer</b></button>
+          <button type="button" class="season-card" role="listitem" data-season-choice="inverno" aria-pressed="false"><span>Inverno</span><small>Neve &amp; serenidade</small><b>Venha conhecer</b></button>
+          <button type="button" class="season-card" role="listitem" data-season-choice="natal" aria-pressed="true"><span>Natal</span><small>Luz &amp; celebração</small><b>Venha conhecer</b></button>
         </div>
         <div class="seasonal-experience" data-season="natal" aria-labelledby="seasonal-name">
           <div class="season-scene">
             <span class="season-orbit"></span>
             <span class="season-glow"></span>
-            <div id="natal-react-viewer"></div>
             <div class="season-candle">
               <span class="season-flame"></span>
               <span class="season-wick"></span>
@@ -338,10 +342,20 @@
             <h3 id="seasonal-name">Noite de Natal</h3>
             <p class="season-description" id="seasonal-description">Uma luz macia para reunir a casa e prolongar os momentos bons da estação.</p>
             <p class="season-aroma"><span>AROMA</span><strong id="seasonal-aroma">Laranja, canela &amp; pinho</strong></p>
-            <button type="button" class="season-order-button" data-seasonal-add data-product="Noite de Natal — edição sazonal">Adicionar vela sazonal <span>CHF 18</span></button>
+            <button type="button" class="season-order-button" data-season-discover>Venha conhecer <svg class="icon"><use href="#icon-arrow"/></svg></button>
             <p class="season-availability">Disponível por temporada · Entregas somente na Suíça</p>
           </div>
         </div>
+        <section class="season-collection" id="season-collection" aria-labelledby="season-collection-title">
+          <div class="season-collection-heading">
+            <div>
+              <p class="eyebrow" id="season-collection-eyebrow">COLEÇÃO DE DEZEMBRO</p>
+              <h3 id="season-collection-title">Velas de Natal</h3>
+            </div>
+            <span id="season-collection-count">3 velas sazonais</span>
+          </div>
+          <div class="season-product-grid" id="season-product-grid"></div>
+        </section>
         <div class="everyday-heading">
           <p class="eyebrow">AROMAS PARA TODO DIA</p>
           <p>Clássicos artesanais para acompanhar qualquer estação.</p>
@@ -512,11 +526,36 @@
       <div class="footer-bottom"><span>© 2026 Sayo · Depoimentos ilustrativos</span><span>Feito devagar, como deve ser. <b>✳</b></span><a href="#inicio">Voltar ao início ↑</a></div>
     </footer>
 
+    <aside class="cart-drawer" data-cart-drawer aria-hidden="true" aria-label="Carrinho de compras">
+      <div class="cart-drawer-header">
+        <div><p>SEU CARRINHO</p><h2>Itens selecionados</h2></div>
+        <button type="button" data-cart-close aria-label="Fechar carrinho">×</button>
+      </div>
+      <div class="cart-drawer-items" data-cart-items></div>
+      <div class="cart-drawer-footer">
+        <div class="cart-total"><span>Total</span><strong data-cart-total>CHF 0</strong></div>
+        <button type="button" class="cart-whatsapp" data-whatsapp>Pedir pelo WhatsApp <svg class="icon"><use href="#icon-arrow"/></svg></button>
+        <p>Preço final confirmado com a Sayo antes do pedido.</p>
+      </div>
+    </aside>
+    <div class="cart-backdrop" data-cart-backdrop></div>
+
+    <dialog class="account-dialog" data-account-dialog>
+      <button type="button" class="account-dialog-close" data-account-close aria-label="Fechar">×</button>
+      <p class="eyebrow">SAYO</p>
+      <h2>Entrar ou criar conta</h2>
+      <p>Conta segura será conectada em breve. Enquanto isso, você pode montar seu carrinho sem cadastro.</p>
+      <div class="account-provider-list">
+        <button type="button" disabled><span>G</span> Continuar com Google <small>Em breve</small></button>
+        <button type="button" disabled><span>●</span> Continuar com Apple <small>Em breve</small></button>
+        <button type="button" disabled><span>#</span> Continuar por celular <small>Em breve</small></button>
+      </div>
+    </dialog>
+
     <div class="order-toast" role="status" aria-live="polite">
       <span class="toast-count">0</span><span class="toast-label">itens no seu pedido</span>
-      <button type="button" data-whatsapp>Continuar <svg class="icon"><use href="#icon-arrow"/></svg></button>
+      <button type="button" data-cart-open>Ver carrinho <svg class="icon"><use href="#icon-arrow"/></svg></button>
     </div>
     <script src="script.js"></script>
-    <script type="module" src="react-natal-viewer.js?v=2dc36be5"></script>
   </body>
 </html>
