@@ -1082,3 +1082,312 @@ h1, h2, h3, p { margin-top: 0; }
   .season-artwork *,
   .halloween-bat, .halloween-witch, .halloween-pumpkin, .halloween-fog, .halloween-moon { animation: none !important; }
 }
+
+/* Natal — página de produto 2D com fotos reais */
+.seasonal-experience[data-season="natal"] .season-scene {
+  background: #f7f3ec;
+}
+.natal-product-page {
+  width: 100%;
+  height: 335px;
+  display: grid;
+  grid-template-columns: minmax(280px, 1.08fr) minmax(250px, .92fr);
+  color: var(--ink);
+  background: #f8f5ef;
+}
+.natal-product-gallery {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 62px;
+  gap: 8px;
+  padding: 13px;
+  border-right: 1px solid rgba(78,74,55,.1);
+}
+.natal-photo-card {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  border: 1px solid #ddd5c6;
+  background: #eee8dc;
+  overflow: hidden;
+}
+.natal-photo-kicker {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  left: 11px;
+  color: #676957;
+  font-size: 7px;
+  letter-spacing: .15em;
+}
+.natal-photo-frame {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity .18s ease;
+  background: #eae3d6;
+}
+.natal-photo-frame.is-changing { opacity: 0; }
+.natal-photo-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 50%;
+  transition: transform .38s ease, filter .25s ease;
+}
+.natal-photo-card:hover .natal-photo-frame img { transform: scale(1.045); }
+.natal-photo-badge {
+  position: absolute;
+  z-index: 3;
+  left: 10px;
+  bottom: 9px;
+  max-width: calc(100% - 20px);
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border: 1px solid rgba(85,77,57,.12);
+  border-radius: 30px;
+  color: #57584b;
+  background: rgba(255,252,245,.92);
+  box-shadow: 0 3px 12px rgba(75,61,43,.08);
+  font-size: 7px;
+  white-space: nowrap;
+}
+.natal-photo-thumbs {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 6px;
+}
+.natal-photo-thumb {
+  min-height: 0;
+  padding: 3px;
+  border: 1px solid #ddd5c6;
+  background: #f7f3eb;
+  cursor: pointer;
+  overflow: hidden;
+}
+.natal-photo-thumb.is-active { border-color: #686b55; box-shadow: 0 0 0 1px #686b55; }
+.natal-photo-thumb img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.natal-product-config {
+  min-width: 0;
+  padding: 15px 17px 12px;
+  background: rgba(255,253,248,.92);
+}
+.natal-product-kicker {
+  margin: 0 0 3px;
+  color: #85836f;
+  font-size: 7px;
+  letter-spacing: .13em;
+}
+.natal-product-config h3 {
+  margin: 0;
+  font: 500 20px/1.2 var(--display);
+  letter-spacing: -.02em;
+}
+.natal-product-price {
+  margin: 4px 0 7px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+.natal-product-intro {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 8px;
+  line-height: 1.55;
+}
+.natal-option-group {
+  min-width: 0;
+  margin: 0;
+  padding: 7px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(78,74,55,.09);
+}
+.natal-option-group legend {
+  width: 100%;
+  padding: 0 0 5px;
+  color: #777966;
+  font-size: 7px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.natal-model-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.natal-model-card {
+  min-width: 0;
+  height: 48px;
+  display: grid;
+  grid-template-columns: 34px minmax(0,1fr);
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #d8d1c2;
+  color: #626453;
+  background: #fbf8f1;
+  cursor: pointer;
+  font-size: 7px;
+  line-height: 1.15;
+  text-align: left;
+}
+.natal-model-card.is-active { border-color: #686b55; background: #eceade; box-shadow: inset 0 0 0 1px #686b55; }
+.natal-model-card img {
+  width: 34px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.natal-swatch-list {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.natal-swatch {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  border: 1px solid #d1ccbd;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+.natal-swatch span {
+  width: 17px;
+  height: 17px;
+  display: block;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgba(85,77,57,.08);
+}
+.natal-swatch.is-active { border-color: #686b55; box-shadow: 0 0 0 2px #686b55; }
+.natal-selected-color {
+  display: inline;
+  margin-left: 8px;
+  color: #777966;
+  font-size: 8px;
+  vertical-align: 8px;
+}
+.natal-extra-group { padding-top: 6px; }
+.natal-toggle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.natal-toggle {
+  min-height: 31px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 7px;
+  border: 1px solid #d8d1c2;
+  color: #686958;
+  background: #fbf8f1;
+  cursor: pointer;
+  font-size: 7px;
+  text-align: left;
+}
+.natal-toggle i {
+  width: 24px;
+  height: 14px;
+  flex: 0 0 24px;
+  position: relative;
+  border-radius: 20px;
+  background: #cac7bb;
+  transition: background .18s;
+}
+.natal-toggle i:after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  left: 2px;
+  top: 2px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform .18s;
+}
+.natal-toggle.is-active { border-color: #686b55; background: #eceade; color: #45493a; }
+.natal-toggle.is-active i { background: #777b62; }
+.natal-toggle.is-active i:after { transform: translateX(10px); }
+.natal-product-summary {
+  min-height: 42px;
+  display: grid;
+  align-content: center;
+  margin-top: 7px;
+  padding: 6px 8px;
+  border: 1px solid #dfdacd;
+  background: #f5f1e8;
+}
+.natal-product-summary span {
+  color: #85836f;
+  font-size: 6px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.natal-product-summary strong {
+  margin-top: 2px;
+  font: 500 10px/1.2 var(--display);
+}
+.natal-product-summary p { margin: 2px 0 0; color: #777966; font-size: 6px; }
+.natal-product-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-top: 6px;
+}
+.natal-add-button,
+.natal-whatsapp-button {
+  min-height: 34px;
+  border: 0;
+  padding: 5px 8px;
+  cursor: pointer;
+  font-size: 8px;
+}
+.natal-add-button { color: #fffaf1; background: var(--olive-dark); }
+.natal-whatsapp-button { color: #4f5343; background: #dedacb; }
+.natal-add-button:focus-visible,
+.natal-whatsapp-button:focus-visible,
+.natal-model-card:focus-visible,
+.natal-toggle:focus-visible,
+.natal-swatch:focus-visible,
+.natal-photo-thumb:focus-visible {
+  outline: 2px solid #8e5d4d;
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  .seasonal-experience[data-season="natal"] .season-scene { min-height: 690px; }
+  .natal-product-page {
+    height: 690px;
+    grid-template-columns: 1fr;
+    grid-template-rows: 310px 380px;
+  }
+  .natal-product-gallery {
+    grid-template-columns: 1fr 54px;
+    padding: 10px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(78,74,55,.1);
+  }
+  .natal-product-config { padding: 11px 12px 9px; }
+  .natal-product-config h3 { font-size: 18px; }
+  .natal-product-intro { display: none; }
+  .natal-model-card { height: 44px; grid-template-columns: 31px minmax(0,1fr); }
+  .natal-model-card img { width: 31px; height: 34px; }
+  .natal-option-group { padding-top: 5px; }
+  .natal-toggle-grid { gap: 4px; }
+  .natal-product-summary { min-height: 38px; }
+  .natal-product-actions { margin-top: 5px; }
+  .natal-add-button,
+  .natal-whatsapp-button { min-height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .natal-photo-frame,
+  .natal-photo-frame img { transition: none !important; }
+}

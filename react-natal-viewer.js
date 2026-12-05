@@ -1,225 +1,222 @@
-import React, { useRef, useState } from "https://esm.sh/react@18.3.1";
+import React, { useEffect, useState } from "https://esm.sh/react@18.3.1";
 import { createRoot } from "https://esm.sh/react-dom@18.3.1/client";
 
 const h = React.createElement;
 
 const models = [
-  {
-    id: "rosa",
-    name: "Rosa Aurora",
-    color: "#c98696",
-    shadow: "#7d4657",
-    light: "#f3ccd2"
-  },
-  {
-    id: "perola",
-    name: "Pérola Dourada",
-    color: "#d7c7a4",
-    shadow: "#87734f",
-    light: "#f5edda"
-  },
-  {
-    id: "rubi",
-    name: "Rubí Natalino",
-    color: "#9d3d45",
-    shadow: "#51242b",
-    light: "#d97476"
-  }
+  { id: "gotas", name: "Gotas / Cascata", image: "images/vela-rosa.jpg" },
+  { id: "matelasse", name: "Matelassê / Losangos", image: "images/vela-perola.jpg" },
+  { id: "faixas", name: "Faixas / Estrelas", image: "images/vela-rubi.jpg" }
 ];
 
 const colors = [
-  { id: "rosa", name: "Rosa", value: "#c98696", shadow: "#7d4657", light: "#f3ccd2" },
-  { id: "perola", name: "Marfim", value: "#d7c7a4", shadow: "#87734f", light: "#f5edda" },
-  { id: "rubi", name: "Vermelho", value: "#9d3d45", shadow: "#51242b", light: "#d97476" }
+  { id: "vermelho", name: "Vermelho Natal", hex: "#B91C1C", filter: "saturate(1.12) sepia(.08)" },
+  { id: "perola", name: "Pérola / Champanhe", hex: "#F3E5AB", filter: "sepia(.18) saturate(.72) brightness(1.08)" },
+  { id: "rosa", name: "Rosa Claro", hex: "#F4C2C2", filter: "saturate(.72) hue-rotate(320deg) brightness(1.04)" },
+  { id: "dourado", name: "Dourado", hex: "#D4AF37", filter: "sepia(.45) saturate(1.05) brightness(1.06)" }
 ];
 
-const details = [
-  { id: "faixa", name: "Faixa dourada" },
-  { id: "relevo", name: "Relevo" },
-  { id: "laco", name: "Laço" },
-  { id: "tassel", name: "Tassel" }
-];
+/*
+  Mapeamento fácil de editar.
+  Cada combinação real pode apontar para uma foto específica.
+  Combinações sem foto usam o fallback do modelo correspondente.
+*/
+const imageConfig = {
+  "gotas-rosa": "images/vela-rosa.jpg",
+  "gotas-perola": "images/vela-perola.jpg",
+  "gotas-vermelho": "images/vela-rubi.jpg",
+  "matelasse-perola": "images/vela-perola.jpg",
+  "matelasse-rosa": "images/vela-rosa.jpg",
+  "matelasse-vermelho": "images/vela-rubi.jpg",
+  "matelasse-dourado": "images/vela-perola.jpg",
+  "faixas-vermelho": "images/vela-rubi.jpg",
+  "faixas-rosa": "images/vela-rosa.jpg",
+  "faixas-perola": "images/vela-perola.jpg",
+  "faixas-dourado": "images/vela-perola.jpg"
+};
 
-function NatalProductViewer() {
-  const [modelId, setModelId] = useState("rosa");
+function NatalProductPage() {
+  const [modelId, setModelId] = useState("gotas");
   const [colorId, setColorId] = useState("rosa");
-  const [detailId, setDetailId] = useState("faixa");
-  const [rotation, setRotation] = useState({ x: -6, y: -18 });
-  const [zoom, setZoom] = useState(1);
-  const drag = useRef(null);
+  const [goldCap, setGoldCap] = useState(true);
+  const [tassel, setTassel] = useState(false);
+  const [imageVisible, setImageVisible] = useState(true);
 
   const model = models.find((item) => item.id === modelId) || models[0];
-  const color = colors.find((item) => item.id === colorId) || colors[0];
-  const detail = details.find((item) => item.id === detailId) || details[0];
+  const color = colors.find((item) => item.id === colorId) || colors[2];
 
-  function beginDrag(event) {
-    drag.current = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      rotation
-    };
-    event.currentTarget.setPointerCapture(event.pointerId);
+  const exactKey = `${modelId}-${colorId}`;
+  const image = imageConfig[exactKey] || model.image;
+  const exactPhoto = Boolean(imageConfig[exactKey]);
+
+  useEffect(() => {
+    setImageVisible(false);
+    const timeout = window.setTimeout(() => setImageVisible(true), 170);
+    return () => window.clearTimeout(timeout);
+  }, [modelId, colorId, goldCap, tassel]);
+
+  function addToCart() {
+    const productName = `Vela ${model.name} • ${color.name}${tassel ? " • Com pingente/tassel" : ""}${goldCap ? " • Tampa dourada" : ""} — Natal`;
+    window.dispatchEvent(new CustomEvent("sayo:natal-add", { detail: { product: productName } }));
   }
 
-  function moveDrag(event) {
-    if (!drag.current || drag.current.pointerId !== event.pointerId) return;
-    const dx = event.clientX - drag.current.startX;
-    const dy = event.clientY - drag.current.startY;
-    setRotation({
-      x: Math.max(-32, Math.min(32, drag.current.rotation.x - dy * 0.18)),
-      y: drag.current.rotation.y + dx * 0.32
-    });
+  function askWhatsApp() {
+    const summary = `Vela ${model.name} • ${color.name}${tassel ? " • Com pingente/tassel" : " • Sem pingente"}${goldCap ? " • Tampa dourada" : " • Sem tampa dourada"}`;
+    const message = `Oi! Vim pelo site da Sayo e gostaria de pedir: ${summary}. Pode confirmar disponibilidade e entrega na Suíça?`;
+    window.open(`https://wa.me/41768343195?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   }
 
-  function endDrag(event) {
-    if (drag.current && drag.current.pointerId === event.pointerId) drag.current = null;
-  }
-
-  function handleStageKey(event) {
-    const step = event.shiftKey ? 12 : 4;
-    if (event.key === "ArrowLeft") setRotation((current) => ({ ...current, y: current.y - step }));
-    if (event.key === "ArrowRight") setRotation((current) => ({ ...current, y: current.y + step }));
-    if (event.key === "ArrowUp") setRotation((current) => ({ ...current, x: Math.max(-32, current.x - step) }));
-    if (event.key === "ArrowDown") setRotation((current) => ({ ...current, x: Math.min(32, current.x + step) }));
-    if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) event.preventDefault();
-  }
-
-  function resetView() {
-    setRotation({ x: -6, y: -18 });
-    setZoom(1);
-  }
-
-  function addConfiguredProduct() {
-    const productName = `${model.name} — ${color.name} — ${detail.name} — Natal`;
-    window.dispatchEvent(new CustomEvent("sayo:natal-add", {
-      detail: { product: productName }
-    }));
-  }
-
-  const stage = h(
-    "div",
-    {
-      className: "natal-3d-stage",
-      role: "application",
-      tabIndex: 0,
-      "aria-label": "Visualizador 3D do ornamento. Arraste ou use as setas para girar.",
-      onPointerDown: beginDrag,
-      onPointerMove: moveDrag,
-      onPointerUp: endDrag,
-      onPointerCancel: endDrag,
-      onKeyDown: handleStageKey
-    },
-    h(
-      "div",
-      {
-        className: `natal-3d-world natal-world-${model.id}`,
-        style: {
-          transform: `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg) scale(${zoom})`,
-          "--natal-color": color.value,
-          "--natal-shadow": color.shadow,
-          "--natal-light": color.light
-        }
-      },
-      h("div", { className: "natal-hanger" },
-        h("span", { className: "natal-hanger-loop" }),
-        h("span", { className: "natal-hanger-chain" })
-      ),
-      h("div", { className: `natal-ornament natal-model-${model.id} detail-${detail.id}` },
-        h("span", { className: "natal-ornament-top" }),
-        h("span", { className: "natal-ornament-shine" }),
-        h("span", { className: "natal-cord cord-one" }),
-        h("span", { className: "natal-cord cord-two" }),
-        h("span", { className: "natal-cord cord-three" }),
-        h("span", { className: "natal-cord cord-four" }),
-        h("span", { className: "natal-model-stars" },
-          h("i"), h("i"), h("i"), h("i"), h("i")
-        ),
-        detail.id === "faixa" && h("span", { className: "natal-detail-faixa" }),
-        detail.id === "relevo" && h("span", { className: "natal-detail-relevo" }),
-        detail.id === "laco" && h("span", { className: "natal-detail-laco" },
-          h("i"), h("i"), h("b")
-        ),
-        detail.id === "tassel" && h("span", { className: "natal-detail-tassel" },
-          h("i"), h("i"), h("i"), h("i"), h("i")
-        )
-      )
-    ),
-    h("div", { className: "natal-3d-controls" },
-      h("button", { type: "button", onClick: () => setZoom((value) => Math.max(.78, value - .1)), "aria-label": "Diminuir zoom" }, "−"),
-      h("button", { type: "button", onClick: resetView, "aria-label": "Redefinir posição" }, "↻"),
-      h("button", { type: "button", onClick: () => setZoom((value) => Math.min(1.22, value + .1)), "aria-label": "Aumentar zoom" }, "+")
-    )
-  );
-
-  const modelPicker = h(
-    "div",
-    { className: "natal-picker", role: "radiogroup", "aria-label": "Modelo do ornamento" },
-    h("span", { className: "natal-picker-label" }, "Modelo"),
-    h("div", { className: "natal-picker-options" },
-      models.map((item) => h("button", {
-        type: "button",
-        key: item.id,
-        className: `natal-option natal-model-option ${modelId === item.id ? "is-active" : ""}`,
-        role: "radio",
-        "aria-checked": modelId === item.id,
-        onClick: () => setModelId(item.id)
-      }, h("span", { className: `natal-model-thumb thumb-${item.id}` }), h("b", null, item.name)))
-    )
-  );
-
-  const colorPicker = h(
-    "div",
-    { className: "natal-picker", role: "radiogroup", "aria-label": "Cor do ornamento" },
-    h("span", { className: "natal-picker-label" }, "Cor"),
-    h("div", { className: "natal-picker-options natal-color-options" },
-      colors.map((item) => h("button", {
-        type: "button",
-        key: item.id,
-        className: `natal-color-swatch ${colorId === item.id ? "is-active" : ""}`,
-        role: "radio",
-        "aria-checked": colorId === item.id,
-        "aria-label": item.name,
-        title: item.name,
-        style: { "--swatch": item.value },
-        onClick: () => setColorId(item.id)
-      }))
-    )
-  );
-
-  const detailPicker = h(
-    "div",
-    { className: "natal-picker", role: "radiogroup", "aria-label": "Detalhe do ornamento" },
-    h("span", { className: "natal-picker-label" }, "Detalhe"),
-    h("div", { className: "natal-picker-options natal-detail-options" },
-      details.map((item) => h("button", {
-        type: "button",
-        key: item.id,
-        className: `natal-detail-option ${detailId === item.id ? "is-active" : ""}`,
-        role: "radio",
-        "aria-checked": detailId === item.id,
-        onClick: () => setDetailId(item.id)
-      }, item.name))
-    )
-  );
+  const badgeDetails = [
+    goldCap ? "Tampa dourada" : null,
+    tassel ? "Com pingente" : null
+  ].filter(Boolean);
 
   return h(
     "div",
-    { className: "natal-viewer" },
-    h("div", { className: "natal-viewer-stage" }, stage),
-    h("div", { className: "natal-viewer-config" },
-      h("p", { className: "natal-viewer-kicker" }, "PERSONALIZE SUA PEÇA"),
-      h("h4", null, model.name),
-      modelPicker,
-      colorPicker,
-      detailPicker,
-      h("button", { type: "button", className: "natal-viewer-add", onClick: addConfiguredProduct },
-        h("span", null, "Adicionar personalizada"),
-        h("strong", null, "CHF 18")
+    { className: "natal-product-page" },
+    h(
+      "div",
+      { className: "natal-product-gallery" },
+      h(
+        "div",
+        { className: "natal-photo-card" },
+        h("span", { className: "natal-photo-kicker" }, "EDIÇÃO DE NATAL"),
+        h(
+          "div",
+          { className: `natal-photo-frame ${imageVisible ? "is-visible" : "is-changing"}` },
+          h("img", {
+            src: image,
+            alt: `Vela ornamental ${model.name}, cor ${color.name}`,
+            style: {
+              filter: exactPhoto ? "none" : `${color.filter} saturate(.82)`
+            }
+          }),
+          h(
+            "span",
+            { className: "natal-photo-badge" },
+            badgeDetails.length ? badgeDetails.join(" · ") : "Sem acessórios extras"
+          )
+        )
+      ),
+      h(
+        "div",
+        { className: "natal-photo-thumbs", "aria-label": "Fotos por modelo" },
+        models.map((item) =>
+          h("button", {
+            type: "button",
+            key: item.id,
+            className: `natal-photo-thumb ${modelId === item.id ? "is-active" : ""}`,
+            "aria-label": `Ver modelo ${item.name}`,
+            "aria-pressed": modelId === item.id,
+            onClick: () => setModelId(item.id)
+          }, h("img", { src: item.image, alt: "" }))
+        )
+      )
+    ),
+    h(
+      "div",
+      { className: "natal-product-config" },
+      h("p", { className: "natal-product-kicker" }, "VELA ARTESANAL · ORNAMENTO DE NATAL"),
+      h("h3", null, model.name),
+      h("p", { className: "natal-product-price" }, "CHF 18"),
+      h("p", { className: "natal-product-intro" }, "Personalize a peça e veja o acabamento escolhido antes do pedido."),
+
+      h(
+        "fieldset",
+        { className: "natal-option-group" },
+        h("legend", null, "Modelo"),
+        h(
+          "div",
+          { className: "natal-model-list" },
+          models.map((item) =>
+            h("button", {
+              type: "button",
+              key: item.id,
+              className: `natal-model-card ${modelId === item.id ? "is-active" : ""}`,
+              "aria-pressed": modelId === item.id,
+              onClick: () => setModelId(item.id)
+            },
+            h("img", { src: item.image, alt: "" }),
+            h("span", null, item.name))
+          )
+        )
+      ),
+
+      h(
+        "fieldset",
+        { className: "natal-option-group" },
+        h("legend", null, "Cor"),
+        h(
+          "div",
+          { className: "natal-swatch-list", role: "radiogroup", "aria-label": "Cor da vela" },
+          colors.map((item) =>
+            h("button", {
+              type: "button",
+              key: item.id,
+              className: `natal-swatch ${colorId === item.id ? "is-active" : ""}`,
+              role: "radio",
+              "aria-checked": colorId === item.id,
+              "aria-label": item.name,
+              title: item.name,
+              style: { "--swatch": item.hex },
+              onClick: () => setColorId(item.id)
+            }, h("span", null))
+          )
+        ),
+        h("p", { className: "natal-selected-color" }, color.name)
+      ),
+
+      h(
+        "fieldset",
+        { className: "natal-option-group natal-extra-group" },
+        h("legend", null, "Detalhes"),
+        h(
+          "div",
+          { className: "natal-toggle-grid" },
+          h(
+            "button",
+            {
+              type: "button",
+              className: `natal-toggle ${goldCap ? "is-active" : ""}`,
+              role: "switch",
+              "aria-checked": goldCap,
+              onClick: () => setGoldCap((value) => !value)
+            },
+            h("span", null, "Tampa Dourada Metálica"),
+            h("i", null)
+          ),
+          h(
+            "button",
+            {
+              type: "button",
+              className: `natal-toggle ${tassel ? "is-active" : ""}`,
+              role: "switch",
+              "aria-checked": tassel,
+              onClick: () => setTassel((value) => !value)
+            },
+            h("span", null, "Pingente / Tassel Dourado"),
+            h("i", null)
+          )
+        )
+      ),
+
+      h(
+        "div",
+        { className: "natal-product-summary" },
+        h("span", null, "Sua seleção"),
+        h("strong", null, `Vela ${model.name} • ${color.name}${tassel ? " • Com Pingente" : ""}`),
+        h("p", null, exactPhoto ? "Foto real da combinação selecionada." : "Foto de referência do modelo, com cor aproximada.")
+      ),
+
+      h(
+        "div",
+        { className: "natal-product-actions" },
+        h("button", { type: "button", className: "natal-add-button", onClick: addToCart }, "Adicionar ao carrinho"),
+        h("button", { type: "button", className: "natal-whatsapp-button", onClick: askWhatsApp }, "Pedir no WhatsApp")
       )
     )
   );
 }
 
 const mount = document.querySelector("#natal-react-viewer");
-if (mount) createRoot(mount).render(h(NatalProductViewer));
+if (mount) createRoot(mount).render(h(NatalProductPage));
