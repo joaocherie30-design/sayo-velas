@@ -23,16 +23,9 @@ const colors = [
 */
 const imageConfig = {
   "gotas-rosa": "images/vela-rosa.jpg",
-  "gotas-perola": "images/vela-perola.jpg",
-  "gotas-vermelho": "images/vela-rubi.jpg",
   "matelasse-perola": "images/vela-perola.jpg",
-  "matelasse-rosa": "images/vela-rosa.jpg",
-  "matelasse-vermelho": "images/vela-rubi.jpg",
   "matelasse-dourado": "images/vela-perola.jpg",
   "faixas-vermelho": "images/vela-rubi.jpg",
-  "faixas-rosa": "images/vela-rosa.jpg",
-  "faixas-perola": "images/vela-perola.jpg",
-  "faixas-dourado": "images/vela-perola.jpg"
 };
 
 function NatalProductPage() {
@@ -46,8 +39,9 @@ function NatalProductPage() {
   const color = colors.find((item) => item.id === colorId) || colors[2];
 
   const exactKey = `${modelId}-${colorId}`;
-  const image = imageConfig[exactKey] || model.image;
-  const exactPhoto = Boolean(imageConfig[exactKey]);
+  const exactImage = imageConfig[exactKey];
+  const image = exactImage || model.image;
+  const exactPhoto = Boolean(exactImage);
 
   useEffect(() => {
     setImageVisible(false);
@@ -87,6 +81,10 @@ function NatalProductPage() {
           h("img", {
             src: image,
             alt: `Vela ornamental ${model.name}, cor ${color.name}`,
+            key: `${modelId}-${colorId}-${image}`,
+            "data-model": modelId,
+            "data-color": colorId,
+            "data-photo-kind": exactPhoto ? "real" : "fallback",
             style: {
               filter: exactPhoto ? "none" : `${color.filter} saturate(.82)`
             }
