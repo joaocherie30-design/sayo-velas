@@ -113,7 +113,7 @@ function NatalProductViewer() {
     h(
       "div",
       {
-        className: "natal-3d-world",
+        className: `natal-3d-world natal-world-${model.id}`,
         style: {
           transform: `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg) scale(${zoom})`,
           "--natal-color": color.value,
@@ -128,6 +128,13 @@ function NatalProductViewer() {
       h("div", { className: `natal-ornament natal-model-${model.id} detail-${detail.id}` },
         h("span", { className: "natal-ornament-top" }),
         h("span", { className: "natal-ornament-shine" }),
+        h("span", { className: "natal-cord cord-one" }),
+        h("span", { className: "natal-cord cord-two" }),
+        h("span", { className: "natal-cord cord-three" }),
+        h("span", { className: "natal-cord cord-four" }),
+        h("span", { className: "natal-model-stars" },
+          h("i"), h("i"), h("i"), h("i"), h("i")
+        ),
         detail.id === "faixa" && h("span", { className: "natal-detail-faixa" }),
         detail.id === "relevo" && h("span", { className: "natal-detail-relevo" }),
         detail.id === "laco" && h("span", { className: "natal-detail-laco" },
