@@ -139,6 +139,13 @@ document.querySelectorAll("[data-whatsapp]").forEach((button) => {
     const message = `Oi! Vim pelo site da Sayo e gostaria de conversar sobre meu pedido:\n${lines}\n\nPode me contar sobre disponibilidade e entrega na Suíça?`;
     window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   });
+
+  window.addEventListener("sayo:natal-add", (event) => {
+    const product = event.detail && event.detail.product;
+    if (!product) return;
+    orderItems.set(product, (orderItems.get(product) || 0) + 1);
+    updateOrder();
+  });
 });
 
 function showQuote(index) {

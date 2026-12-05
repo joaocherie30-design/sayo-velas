@@ -102,9 +102,10 @@
           <button type="button" class="season-option" data-season-choice="natal" aria-pressed="true">Natal</button>
         </div>
         <div class="seasonal-experience" data-season="natal" aria-labelledby="seasonal-name">
-          <div class="season-scene" aria-hidden="true">
+          <div class="season-scene">
             <span class="season-orbit"></span>
             <span class="season-glow"></span>
+            <div id="natal-react-viewer"></div>
             <div class="season-candle">
               <span class="season-flame"></span>
               <span class="season-wick"></span>
@@ -516,5 +517,6 @@
       <button type="button" data-whatsapp>Continuar <svg class="icon"><use href="#icon-arrow"/></svg></button>
     </div>
     <script src="script.js"></script>
+    <script type="module" src="react-natal-viewer.js"></script>
   </body>
 </html>
